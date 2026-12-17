@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Note<span>Hub.</span></h2>
+
+            <nav>
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#notes">📝 All Notes</a>
+                <a href="#categories">📂 Categories</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Notes Management</p>
+                <small>Organize your ideas!</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>My Dashboard</h1>
+                    <p>Manage your notes in one place.</p>
+                </div>
+
+                <button id="themeBtn" class="theme-btn">
+                    ☀️ Theme
+                </button>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats">
+                <div class="stat-card">
+                    <h3>Total Notes</h3>
+                    <h2 id="totalNotes">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Study Notes</h3>
+                    <h2 id="studyNotes">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Personal Notes</h3>
+                    <h2 id="personalNotes">0</h2>
+                </div>
+            </section>
+
+            <!-- Add Note Form -->
+            <section class="form-section" id="categories">
+                <h2 id="formHeading">Create New Note</h2>
+
+                <form id="noteForm">
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        placeholder="Enter note title..."
+                        required
+                    >
+
+                    <textarea
+                        id="noteDescription"
+                        placeholder="Write your note here..."
+                        required
+                    ></textarea>
+
+                    <select id="noteCategory">
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="saveBtn">
+                            + Add Note
+                        </button>
+
+                        <button type="button" id="cancelBtn" hidden>
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Notes Section -->
+            <section class="notes-section" id="notes">
+
+                <div class="notes-header">
+                    <h2>My Notes</h2>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search notes..."
+                    >
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Study">Study</button>
+                    <button class="filter-btn" data-filter="Personal">Personal</button>
+                    <button class="filter-btn" data-filter="Work">Work</button>
+                    <button class="filter-btn" data-filter="Other">Other</button>
+                </div>
+
+                <div class="notes-grid" id="notesContainer">
+                    <!-- Notes appear here using JavaScript -->
+                </div>
+
+            </section>
+
+            <footer>
+                <p>© 2026 NoteHub. All Rights Reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
